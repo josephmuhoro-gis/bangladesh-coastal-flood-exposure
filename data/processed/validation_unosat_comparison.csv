@@ -1,7 +1,7 @@
 comparison,flood_map_ha,unosat_ha,both_ha,pct_of_flood_map_also_in_unosat,pct_of_unosat_also_in_flood_map,iou_pct,f1_pct
-Three districts | UNOSAT cumulative (18 Aug to 4 Sep),39435,99358,36842,93.4,37.1,36.1,53.1
-Three districts | UNOSAT 18 to 26 Aug,39435,96229,36193,91.8,37.6,36.4,53.4
-Three districts | UNOSAT 28 Aug to 4 Sep,39435,57020,22573,57.2,39.6,30.6,46.8
-Feni | UNOSAT cumulative,11647,25019,11325,97.2,45.3,44.7,61.8
-Lakshmipur | UNOSAT cumulative,12890,26129,11709,90.8,44.8,42.9,60.0
-Noakhali | UNOSAT cumulative,14899,48210,13809,92.7,28.6,28.0,43.8
+Three districts | UNOSAT cumulative (18 Aug to 4 Sep),49558,99358,45898,92.6,46.2,44.6,61.6
+Three districts | UNOSAT 18 to 26 Aug,49558,96229,44674,90.1,46.4,44.2,61.3
+Three districts | UNOSAT 28 Aug to 4 Sep,49558,57020,29671,59.9,52.0,38.6,55.7
+Feni | UNOSAT cumulative,17065,25019,16488,96.6,65.9,64.4,78.4
+Lakshmipur | UNOSAT cumulative,16623,26129,14749,88.7,56.4,52.7,69.0
+Noakhali | UNOSAT cumulative,15870,48210,14660,92.4,30.4,29.7,45.8

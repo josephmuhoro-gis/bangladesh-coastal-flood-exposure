@@ -1,6 +1,6 @@
 """P1-09: independent comparison of the flood map with UNOSAT's Sentinel-1 flood extent (product FL20240825BGD).
 Inputs : data/raw/FL20240825BGD_SHP.zip (UNOSAT, HDX dataset 007de930-02e7-4b32-8a6c-774c86eb2c8f),
-         data/processed/flood_union_land_aug2024.tif, jrc_permanent_water_10m.tif, worldcover_landuse_10m.tif,
+         data/processed/flood_union4_land_aug2024.tif, jrc_permanent_water_10m.tif, worldcover_landuse_10m.tif,
          district outlines in p1_exposure_by_district.csv
 Outputs: data/processed/validation_unosat_comparison.csv, maps/P1_map4_unosat_comparison.png
 Usage  : python P1_09_unosat_comparison.py <project_root>"""
@@ -18,7 +18,7 @@ proc, raw, maps = root / "data/processed", root / "data/raw", root / "maps"
 tmp = pathlib.Path(tempfile.mkdtemp()); zipfile.ZipFile(raw / "FL20240825BGD_SHP.zip").extractall(tmp)
 shpdir = next(tmp.rglob("S1_20240818_20240826_FloodExtent_Bangladesh.shp")).parent
 
-with rasterio.open(proc / "flood_union_land_aug2024.tif") as r:
+with rasterio.open(proc / "flood_union4_land_aug2024.tif") as r:
     mine = r.read(1).astype(bool); T = r.transform; shp = r.shape; b = r.bounds; res = r.res[0]
 with rasterio.open(proc / "jrc_permanent_water_10m.tif") as r: pw = r.read(1).astype(bool)
 with rasterio.open(proc / "worldcover_landuse_10m.tif") as r: land = r.read(1) > 0      # cropland and built-up
@@ -70,7 +70,7 @@ ax.set_xlim(b.left, b.right); ax.set_ylim(b.bottom, b.top)
 r0 = out.iloc[0]
 fig.text(0.05, 0.075, (f"Of the area this analysis maps as flooded, {r0.pct_of_flood_map_also_in_unosat:.0f}% is also mapped as flooded by UNOSAT. "
         f"This analysis captures {r0.pct_of_unosat_also_in_flood_map:.0f}% of UNOSAT's flooded area, so it is a conservative extent. "
-        "UNOSAT used Sentinel-1 images from 18 to 26 Aug and 28 Aug to 4 Sep with a machine-learning model; this analysis uses two post-flood dates (21 and 30 Aug) and fixed thresholds.\n"
+        "UNOSAT used Sentinel-1 images from 18 to 26 Aug and 28 Aug to 4 Sep with a machine-learning model; this analysis uses four same-orbit pairs (post-flood dates 21 to 30 Aug) and fixed thresholds.\n"
         "Sources: UNOSAT FL20240825BGD (HDX); Copernicus Sentinel-1 (ESA) processed in Google Earth Engine; ESA WorldCover 2021; JRC Global Surface Water; FAO GAUL 2015. Analysis: J. M. Mwangi."),
         fontsize=7, color=MUTED, va="top", wrap=True)
 fig.legend(handles=[Patch(fc=cols[0], label="Flooded in both"), Patch(fc=cols[1], label="UNOSAT only"), Patch(fc=cols[2], label="This analysis only")],

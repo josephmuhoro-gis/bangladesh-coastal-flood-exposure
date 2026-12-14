@@ -22,7 +22,7 @@ One row per district plus a total row.
 | pct_cropland_flooded | Share of cropland flooded (%) |
 
 ## grid_1km_priority.csv
-One row per 1 km cell that contains flooded land (4,933 cells), cells inside the three districts only.
+One row per 1 km cell that contains flooded land (4,949 cells), cells inside the three districts only.
 
 | Column | Meaning |
 |---|---|

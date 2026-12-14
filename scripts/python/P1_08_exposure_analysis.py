@@ -1,5 +1,5 @@
 """P1-08: flood exposure tables, 1 km priority screening and print-quality maps.
-Inputs (data/processed): p1_exposure_by_district.csv, p1_exposure_grid_1km.csv (from scripts/gee/07), flood_union_land_aug2024.tif
+Inputs (data/processed): flood_union4_land_aug2024.tif (10 m, scripts/gee/09), worldcover_landuse_10m.tif and worldpop_groups_2020_100m.tif (scripts/gee/07), district outlines in p1_exposure_by_district.csv
 Outputs: data/package/*.csv (HXL tagged), maps/*.png.  Usage: python P1_08_exposure_analysis.py <project_root>"""
 import sys, json, pathlib
 import numpy as np, pandas as pd, rasterio
@@ -19,7 +19,7 @@ from rasterio.features import rasterize
 from rasterio.warp import reproject, Resampling
 raw = pd.read_csv(proc / "p1_exposure_by_district.csv")          # district outlines only (FAO GAUL via Earth Engine)
 names = list(raw["ADM2_NAME"]); geoms = [shape(json.loads(s)) for s in raw[".geo"]]
-with rasterio.open(proc / "flood_union_land_aug2024.tif") as r:
+with rasterio.open(proc / "flood_union4_land_aug2024.tif") as r:
     flood = r.read(1); ft = r.transform; fres = r.res[0]; fb = r.bounds
 with rasterio.open(proc / "worldcover_landuse_10m.tif") as r:
     lu = r.read(1)
@@ -162,7 +162,7 @@ def scalebar(ax, km=20):
 minx, miny, maxx, maxy = dist.total_bounds
 def lims(ax): ax.set_xlim(minx - 0.02, maxx + 0.02); ax.set_ylim(miny - 0.02, maxy + 0.02)
 
-with rasterio.open(proc / "flood_union_land_aug2024.tif") as r:
+with rasterio.open(proc / "flood_union4_land_aug2024.tif") as r:
     a = r.read(1); b = r.bounds; res = r.res
 lat = np.linspace(b.top, b.bottom, a.shape[0])
 cell_ha = (res[0] * 111319.49) ** 2 * np.cos(np.radians(lat)) / 10000
