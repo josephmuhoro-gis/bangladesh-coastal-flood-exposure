@@ -1,6 +1,6 @@
 # Coastal Bangladesh flood exposure, August 2024
 
-Where the August 2024 floods hit Noakhali, Feni and Lakshmipur, how many people and how much cropland were on flooded land, and which 1 km areas to look at first.
+Where the August 2024 floods hit Noakhali, Feni and Lakshmipur, how many people and how much cropland were on flooded land, and which 1 km areas to look at first. The flood map is conservative (see Validation), so the figures are lower bounds.
 
 ![Flooded land](maps/P1_map1_flood_extent_aug2024.png)
 
@@ -18,6 +18,16 @@ Where the August 2024 floods hit Noakhali, Feni and Lakshmipur, how many people 
 - Among the people on flooded land are about 124,000 women aged 15 to 49, 42,000 children under 5 and 25,000 people over 65.
 - Feni and Lakshmipur have the highest shares of land, people and cropland flooded. Noakhali has the most people on flooded land in absolute terms because it is the largest district.
 - 502 one-kilometre cells (top 10% on the priority index) hold 169,531 people on flooded land, 40% of the total.
+
+## Validation
+
+Checked against UNOSAT's independent Sentinel-1 flood extent (FL20240825BGD), on cropland and built-up land:
+- **93%** of the area mapped as flooded here is also flooded in UNOSAT's map.
+- This analysis captures **37%** of UNOSAT's flooded area. UNOSAT used images from 18 August to 4 September and a machine-learning model; this analysis uses two post-flood dates and fixed thresholds. The flood map is therefore conservative and exposure figures are lower bounds.
+
+![Comparison with UNOSAT](maps/P1_map4_unosat_comparison.png)
+
+Details and limits: [DATA_QUALITY.md](DATA_QUALITY.md).
 
 ## Maps
 
@@ -42,6 +52,7 @@ Full details: [docs/methodology_log.md](docs/methodology_log.md). Checks and lim
 1. Earth Engine: run `scripts/gee/05_cumulative_flood_landmask.js` (exports the 10 m flood map) and `scripts/gee/07_export_exposure_layers.js` (exports population and land-use layers). Save the GeoTIFFs and the district outline CSV in `data/processed/`.
 2. `pip install -r requirements.txt`
 3. `python scripts/python/P1_08_exposure_analysis.py <path to this folder>`
+4. Validation: download the UNOSAT shapefile zip (HDX dataset 007de930-02e7-4b32-8a6c-774c86eb2c8f) into `data/raw/`, export the JRC permanent-water layer (`scripts/gee/08_export_permanent_water.js`), then run `python scripts/python/P1_09_unosat_comparison.py <path to this folder>`
 
 ## Important limitations
 

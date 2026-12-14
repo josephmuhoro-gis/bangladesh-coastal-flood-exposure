@@ -16,3 +16,10 @@ Priority screening: 1 km cells (EPSG:4326 grid, nominal 1000 m) that contain flo
 Checks: flooded area in the district table against the 10 m raster, 41,028 ha against 41,069 ha (0.1%); total population against Earth Engine WorldPop total, 6,077,593 against 6,077,535; district and grid people totals agree at 427,465.
 
 Outputs: `data/package/` (three HXL CSV files), `maps/` (three print maps at 300 dpi), `DATA_QUALITY.md`.
+
+## 2026-12-14 - Comparison with UNOSAT
+- Reference: UNOSAT FL20240825BGD, Sentinel-1 flood water polygons for 18 to 26 Aug and 28 Aug to 4 Sep 2024 (HDX dataset 007de930-02e7-4b32-8a6c-774c86eb2c8f; preliminary, not field-validated)
+- Method (`scripts/python/P1_09_unosat_comparison.py`): UNOSAT polygons rasterised onto the 10 m flood-map grid; comparison on cropland and built-up land (WorldCover classes 40 and 50) inside the three districts, permanent water removed (JRC occurrence >= 80%, `scripts/gee/08_export_permanent_water.js`)
+- Result, three districts: flood map 39,435 ha, UNOSAT 99,358 ha, both 36,842 ha. 93.4% of the flood map is also in UNOSAT; 37.1% of UNOSAT is in the flood map; IoU 36.1%; F1 53.1%. By district, share of UNOSAT captured: Feni 45%, Lakshmipur 45%, Noakhali 29%
+- Interpretation: high agreement where the flood map shows flooding, conservative overall; exposure figures are lower bounds. Differences in image dates, method and masks are the likely causes and were not tested separately
+- Outputs: `data/processed/validation_unosat_comparison.csv`, `maps/P1_map4_unosat_comparison.png`

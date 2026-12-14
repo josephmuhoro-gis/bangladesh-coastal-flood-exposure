@@ -181,3 +181,7 @@ cython_debug/
 .cursorindexingignore
 # workspace housekeeping
 _to_delete/
+
+# large raw downloads (see README to re-download)
+data/raw/*.zip
+data/raw/FL20240825BGD_SHP/
